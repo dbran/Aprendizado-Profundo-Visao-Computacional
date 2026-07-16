@@ -1,0 +1,22 @@
+dataset,type,description
+Breast-LesionsUSG,case_id,unique identifier
+Breast-LesionsUSG,image_filename,filename(s) of ultrasound b-mode image(s)
+Breast-LesionsUSG,mask_tumor_filename,filename(s) of binary mask overlaying a tumor
+Breast-LesionsUSG,mask_other_filename,filename(s) of binary mask overlaying other suspicious lesions in the image (e.g. cysts)
+Breast-LesionsUSG,pixel_size,pixel size of the image in centimeters (allows calculating the physical size of objects in the image)
+Breast-LesionsUSG,age,age of patient
+Breast-LesionsUSG,tissue_composition,breast tissue composition assessed during examination
+Breast-LesionsUSG,signs,objective observable abnormalities perceived by physician
+Breast-LesionsUSG,symptoms,subjective experiences reported by patient
+Breast-LesionsUSG,shape,BI-RADS descriptor
+Breast-LesionsUSG,margin,
+Breast-LesionsUSG,echogenicity,
+Breast-LesionsUSG,posterior_features,
+Breast-LesionsUSG,halo,
+Breast-LesionsUSG,calcifications,
+Breast-LesionsUSG,skin_thickening,
+Breast-LesionsUSG,interpretation,image interpretation for mass differentiation
+Breast-LesionsUSG,birads,BI-RADS category
+Breast-LesionsUSG,verification,confirmed method for mass classification
+Breast-LesionsUSG,diagnosis,histological type of mass
+Breast-LesionsUSG,classification,lesion type (benign or malignant)
