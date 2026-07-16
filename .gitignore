@@ -1,0 +1,11 @@
+# Ignora todos os arquivos com a extensão .docs
+*.docs
+
+# Ignora todos os arquivos Markdown (.md)
+*.md
+
+# Ignora a pasta de ambiente virtual venv e todo o seu conteúdo
+venv/
+# Ignora os dados dos bancos
+data/Breast-Lesion  
+data/BUSBRA
