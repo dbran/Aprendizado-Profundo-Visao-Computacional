@@ -1,11 +1,85 @@
-# Ignora todos os arquivos com a extensão .docs
+# ==========================================================================
+# .gitignore - Projeto Aprendizado Profundo & Visao Computacional (USG Mama)
+# ==========================================================================
+# Regras comentadas em portugues para facil manutencao.
+#
+# O que **ENTRA** no git (versao):
+#   - scripts/*.py          (todos os 15 codigos)
+#   - *.md                  (README.md, TODO.md, passo_a_passo_colab.md,
+#                            simulados/documentation.md)
+#   - simulados/            (documentacao tecnica, sem dados sensiveis)
+#
+# O que **NAO ENTRA** (este arquivo):
+#   - dados brutos (imagens, zips, CSVs/XLSX dos bancos originais)
+#   - artefatos GERADOS (data/processed, data/preprocessed, reports/)
+#   - cache Python, ambientes virtuais, arquivos de sistema
+# ==========================================================================
+
+# --------------------------------------------------------------------------
+# 1. ARQUIVOS DE DADOS BRUTOS (nao versionar - ocupam GBs e sao publicos)
+# --------------------------------------------------------------------------
+data/BUSBRA/
+data/Breast-Lesion/
+data/*.zip
+
+# --------------------------------------------------------------------------
+# 2. ARTEFATOS GERADOS DURANTE A EXECUCAO (reproduziveis rodando scripts)
+# --------------------------------------------------------------------------
+data/processed/
+data/preprocessed/
+reports/
+
+# --------------------------------------------------------------------------
+# 3. CACHE PYTHON E ARQUIVOS TEMPORARIOS DO INTERPRETADOR
+# --------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Ambientes virtuais
+venv/
+env/
+.venv/
+eeg_rv/       # (ambiente conda preferido do usuario, se criado aqui)
+
+# Caches de ferramentas
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# --------------------------------------------------------------------------
+# 4. ARQUIVOS DE SISTEMA E EDITOR (SO / macOS / IDE)
+# --------------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+
+# IDE - VSCode / JetBrains / trae
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# --------------------------------------------------------------------------
+# 5. OUTROS ARQUIVOS TEMPORARIOS / DE INSPECAO
+# --------------------------------------------------------------------------
+*.log
+*.tmp
+*.bak
+
+# Arquivos .docs (como existia na regra original)
 *.docs
 
-# Ignora todos os arquivos Markdown (.md)
-*.md
+# Pastas XML de auxilio a manutencao do DOCX (foram gerados em ciclos
+# anteriores e nao precisam ir para o git; o DOCX final em simulados/ se
+# mantem se for desejado versionar)
+documentation/
 
-# Ignora a pasta de ambiente virtual venv e todo o seu conteúdo
-venv/
-# Ignora os dados dos bancos
-data/Breast-Lesion  
-data/BUSBRA
+# --------------------------------------------------------------------------
+# EXCECOES (regras que readicionam arquivos que as regras acima pegaram)
+# --------------------------------------------------------------------------
+# (atualmente nenhuma excessao e necessaria - se quiser manter um CSV
+#  pequeno de exemplo como modelo, descomente:
+# !data/processed/README_exemplo.txt)
