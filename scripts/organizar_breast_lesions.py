@@ -140,8 +140,10 @@ def concat_csv_preserve_common_cols(
 ) -> None:
     """Concatena um CSV existente (left) com uma lista de linhas (right).
 
-    Usa apenas as colunas COMUNS aos dois, garantindo que a base combinada
-    tenha apenas campos compartilhados por BUS-BRA e Breast-LesionsUSG.
+    Usa a UNIAO das colunas dos dois bancos (preenchendo com "" onde a coluna
+    nao existe no outro banco). Isso preserva colunas exclusivas de cada banco
+    (ex.: width/height do BUS-BRA, age_years do Breast-LesionsUSG) para que a
+    EDA 1c do conjunto ainda consiga testar essas variaveis continuas.
     """
     import csv as _csv
 
@@ -159,12 +161,12 @@ def concat_csv_preserve_common_cols(
         left_fields = reader.fieldnames or []
         left_rows = list(reader)
 
-    common_cols = [c for c in left_fields if c in right_fields]
-    merged_rows = [{c: row.get(c, "") for c in common_cols} for row in left_rows] + [
-        {c: row.get(c, "") for c in common_cols} for row in right_rows
+    all_cols = list(left_fields) + [c for c in right_fields if c not in left_fields]
+    merged_rows = [{c: row.get(c, "") for c in all_cols} for row in left_rows] + [
+        {c: row.get(c, "") for c in all_cols} for row in right_rows
     ]
     with output_csv.open("w", encoding="utf-8", newline="") as file:
-        writer = _csv.DictWriter(file, fieldnames=common_cols)
+        writer = _csv.DictWriter(file, fieldnames=all_cols)
         writer.writeheader()
         writer.writerows(merged_rows)
 

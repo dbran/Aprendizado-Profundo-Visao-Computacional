@@ -280,11 +280,8 @@ def plot_box_target(
         x="desfecho",
         y=feature,
         order=["Benigno", "Maligno"],
-        hue="desfecho",
-        hue_order=["Benigno", "Maligno"],
         ax=ax,
-        palette=["#55a868", "#c44e52"],
-        legend=False,
+        palette={"Benigno": "#55a868", "Maligno": "#c44e52"},
     )
     ax.set_title(title or f"Distribuição de {feature} por desfecho")
     fig.tight_layout()

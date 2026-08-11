@@ -62,7 +62,9 @@ def main() -> None:
     overall = df[target].value_counts(dropna=False).sort_index()
     overall_frame = pd.DataFrame(
         {
-            "classe": overall.index.map(lambda x: "benigno" if x == 0 else "maligno"),
+            "classe": overall.index.map(
+                lambda x: "sem_dado" if pd.isna(x) else ("benigno" if x == 0 else "maligno")
+            ),
             "contagem": overall.values,
             "taxa": overall.values / overall.values.sum(),
         }
