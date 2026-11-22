@@ -323,6 +323,159 @@ REFERENCES = {
         ),
     },
 
+    "LI_VIT_MULTIMODAL_2025": {
+        "id": "LI_VIT_MULTIMODAL_2025",
+        "tipo": "Artigo (International Journal of Medical Informatics)",
+        "titulo": (
+            "Vision transformer-based multimodal fusion network for "
+            "classification of tumor malignancy on breast ultrasound: "
+            "A retrospective multicenter study"
+        ),
+        "autores": [
+            "Mengying Li", "Yin Fang", "Jiong Shao", "Yan Jiang",
+            "Guoping Xu", "Xin-Wu Cui", "Xinglong Wu",
+        ],
+        "ano": 2025,
+        "veiculo": "International Journal of Medical Informatics",
+        "volume": 196,
+        "artigo": 105793,
+        "doi": "10.1016/j.ijmedinf.2025.105793",
+        "pmid": "39862564",
+        "datasets_usados": [
+            "Coorte multicentrica propria: 1065 pacientes, 3315 imagens (603 pacientes p/ treino)",
+        ],
+        "resultados_chave": (
+            "Fusao multimodal ViT (imagem + radiomica + clinico): AUC 0.994 "
+            "(IC95% 0.988-0.999) no dataset primario; AUC 0.942 e 0.945 em "
+            "2 coortes de teste externas independentes (TC1/TC2)."
+        ),
+        "como_usar": (
+            "Encontrada na busca complementar (item 2, 2026-08) em PubMed. "
+            "Complementa Wen 2025 (ViT single-modal) e Ye 2025 (multimodal "
+            "nao-ViT): mostra uma 3a variante de fusao multimodal com ViT "
+            "para justificar extensao do Item 3."
+        ),
+        "citacao_bibliografica_abnt": (
+            "LI, M. et al. Vision transformer-based multimodal fusion "
+            "network for classification of tumor malignancy on breast "
+            "ultrasound: a retrospective multicenter study. International "
+            "Journal of Medical Informatics, v. 196, art. 105793, 2025. "
+            "DOI 10.1016/j.ijmedinf.2025.105793."
+        ),
+    },
+
+    "BRUNO_DUALSTAGE_2025": {
+        "id": "BRUNO_DUALSTAGE_2025",
+        "tipo": "Artigo (Journal of Medical Systems)",
+        "titulo": (
+            "A Dual-stage Deep Learning Framework for Breast Ultrasound "
+            "Image Segmentation and Classification"
+        ),
+        "autores": ["Pierangela Bruno", "Megan Macri", "Carmine Dodaro"],
+        "ano": 2025,
+        "mes_publicacao": 11,
+        "veiculo": "Journal of Medical Systems",
+        "doi": "10.1007/s10916-025-02298-6",
+        "pmid": "41249662",
+        "arquiteturas_testadas": [
+            "Segmentacao: DeepLabV3+ (encoder ResNet34) - melhor resultado",
+            "Classificacao: MobileNetV3-Small e EfficientNet-B0 - melhores resultados",
+        ],
+        "resultados_chave": (
+            "Pipeline modular de 2 estagios (segmenta -> classifica). "
+            "EfficientNet-B0 e MobileNetV3-Small foram os classificadores "
+            "com melhor desempenho entre os testados."
+        ),
+        "como_usar": (
+            "Encontrada na busca complementar (item 2, 2026-08) em PubMed. "
+            "Confirma de forma INDEPENDENTE a escolha do EfficientNet-B0 "
+            "como Baseline 3 do Item 3 (TODO.md) - outro grupo de pesquisa "
+            "chegou a mesma arquitetura para o mesmo tipo de tarefa."
+        ),
+        "citacao_bibliografica_abnt": (
+            "BRUNO, P.; MACRI, M.; DODARO, C. A Dual-stage Deep Learning "
+            "Framework for Breast Ultrasound Image Segmentation and "
+            "Classification. Journal of Medical Systems, nov. 2025. "
+            "DOI 10.1007/s10916-025-02298-6."
+        ),
+    },
+
+    "ZHOU_VIT_DISTILL_2024": {
+        "id": "ZHOU_VIT_DISTILL_2024",
+        "tipo": "Artigo (Academic Radiology)",
+        "titulo": (
+            "Distilling Knowledge From an Ensemble of Vision Transformers "
+            "for Improved Classification of Breast Ultrasound"
+        ),
+        "autores": ["George Zhou", "Bobak Mosadegh"],
+        "ano": 2024,
+        "mes_publicacao": 1,
+        "veiculo": "Academic Radiology",
+        "volume": 31,
+        "numero": 1,
+        "paginas": "104-120",
+        "doi": "10.1016/j.acra.2023.08.006",
+        "datasets_usados": ["BUSI (Al-Dhabyani) - imagens single-view B-mode"],
+        "resultados_chave": (
+            "Ensemble de 10 ViT independentes: AuROC 0.977 / AuPRC 0.965 no "
+            "teste (media dos ViT individuais: AuROC 0.958+-0.05). ViT "
+            "destilado (1 unico modelo, leve): AuROC 0.972 / AuPRC 0.960 - "
+            "quase igual ao ensemble completo, mas muito mais barato de "
+            "rodar em produção."
+        ),
+        "como_usar": (
+            "Encontrada via ScienceDirect/LeapSpace (busca assistida por IA "
+            "do usuario, 2026-08) + confirmada de forma independente via "
+            "busca direta (item 2). Justifica uma extensao futura do "
+            "Baseline 5 (Ensemble): destilar o ensemble num unico modelo "
+            "leve, mantendo quase o mesmo desempenho."
+        ),
+        "citacao_bibliografica_abnt": (
+            "ZHOU, G.; MOSADEGH, B. Distilling Knowledge From an Ensemble "
+            "of Vision Transformers for Improved Classification of Breast "
+            "Ultrasound. Academic Radiology, v. 31, n. 1, p. 104-120, "
+            "jan. 2024. DOI 10.1016/j.acra.2023.08.006."
+        ),
+    },
+
+    "YANG_RADIOMICS_BIRADS4_2024": {
+        "id": "YANG_RADIOMICS_BIRADS4_2024",
+        "tipo": "Artigo (Scientific Reports)",
+        "titulo": (
+            "Deep learning radiomics on grayscale ultrasound images assists "
+            "in diagnosing benign and malignant of BI-RADS 4 lesions"
+        ),
+        "autores": ["L. Yang", "N. Zhang", "J. Jia", "Z. Ma"],
+        "ano": 2024,
+        "veiculo": "Scientific Reports",
+        "doi": "10.1038/s41598-024-83347-x",
+        "datasets_usados": [
+            "382 pacientes (183 lesoes benignas / 199 malignas), BI-RADS 4, "
+            "confirmadas por biopsia/patologia clinica",
+        ],
+        "resultados_chave": (
+            "Modelo CLDLR (clinico + radiomica de deep learning): AUC 0.988 "
+            "(treino). Segundo o resumo consultado, superou radiologistas na "
+            "avaliacao inicial - numero exato de AUC de teste e a comparacao "
+            "quantitativa com os radiologistas NAO foram confirmados no "
+            "texto completo (verificar antes de citar com precisao)."
+        ),
+        "como_usar": (
+            "Encontrada via ScienceDirect/LeapSpace (busca assistida por IA "
+            "do usuario, 2026-08) + confirmada parcialmente via busca "
+            "direta (item 2). Complementa Ye 2025 (BI-RADS 4A) com um "
+            "recorte BI-RADS 4 mais amplo e comparacao direta com "
+            "radiologistas - relevante para o item 5/6 do enunciado "
+            "(explicabilidade e comparacao com desempenho clinico)."
+        ),
+        "citacao_bibliografica_abnt": (
+            "YANG, L.; ZHANG, N.; JIA, J.; MA, Z. Deep learning radiomics "
+            "on grayscale ultrasound images assists in diagnosing benign "
+            "and malignant of BI-RADS 4 lesions. Scientific Reports, 2024. "
+            "DOI 10.1038/s41598-024-83347-x."
+        ),
+    },
+
     # =====================================================================
     # 3. REFERENCIAS BASE (DIRETRIZES CLINICAS / REVISOES)
     # =====================================================================
@@ -424,6 +577,8 @@ BUSCA_POR_TEMA = {
         "BIANCONI_BREAST_ENSEMBLE_2025",
         "WEN_DENSENET_VIT_2025",
         "KOSHY_HEDNET_ENSEMBLE_2026",
+        "LI_VIT_MULTIMODAL_2025",
+        "BRUNO_DUALSTAGE_2025",
     ],
 
     "pre_processamento_clahe_usg_mama": [
@@ -439,16 +594,23 @@ BUSCA_POR_TEMA = {
         "BIANCONI_BREAST_ENSEMBLE_2025",
         "KOSHY_HEDNET_ENSEMBLE_2026",
         "YE_INTEGRATED_BIRADS4A_2025",
+        "ZHOU_VIT_DISTILL_2024",
     ],
 
     "modelos_hibridos_cnn_transformer_mamba_usg_2024_2026": [
         "WEN_DENSENET_VIT_2025",
         "KOSHY_HEDNET_ENSEMBLE_2026",
         "WEI_VIT_BIRADS_2024",
+        "ZHOU_VIT_DISTILL_2024",
+    ],
+
+    "diagnostico_assistido_vs_radiologistas": [
+        "YANG_RADIOMICS_BIRADS4_2024",
     ],
 
     "modelos_multimodais_dados_clinicos_radiomicos": [
         "YE_INTEGRATED_BIRADS4A_2025",
+        "LI_VIT_MULTIMODAL_2025",
     ],
 
     "revisoes_sistematicas_survey": [

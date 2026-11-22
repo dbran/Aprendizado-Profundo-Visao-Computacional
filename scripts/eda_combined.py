@@ -48,7 +48,14 @@ def build_combined_from_individual() -> pd.DataFrame:
 
     Usado como fallback quando `trabalho_dados_tumor_only.csv` ainda não foi
     gerado (ex.: rodou os organizadores BUS-BRA + Breast mas não gerou o CSV
-    unificado). A função concatena apenas as colunas comuns.
+    unificado). A função usa a **UNIAO** das colunas (igual ao
+    `concat_csv_preserve_common_cols` do organizador Breast), preservando
+    colunas exclusivas de cada banco (width/height do BUS-BRA, age_years do
+    Breast-LesionsUSG) para que a secao Associacoes continuas e o boxplot da
+    EDA 1c do conjunto funcionem.
+
+    Colunas que nao existem em um dos bancos sao preenchidas com NaN
+    (preserva compatibilidade com Pandas e Mann-Whitney).
     """
     if not BUS_BRA_TUMOR_ONLY.exists() or not BREAST_TUMOR_ONLY.exists():
         raise FileNotFoundError(
@@ -58,8 +65,26 @@ def build_combined_from_individual() -> pd.DataFrame:
         )
     bus = pd.read_csv(BUS_BRA_TUMOR_ONLY)
     breast = pd.read_csv(BREAST_TUMOR_ONLY)
-    common_cols = [c for c in bus.columns if c in breast.columns]
-    combined = pd.concat([bus[common_cols], breast[common_cols]], ignore_index=True)
+
+    # ===== CORRECAO BUG EDA CONJUNTO (width/height/age_years vazios) =====
+    # UNIAO de colunas: todas as colunas de BUS-BRA + todas as colunas novas
+    # do Breast (sem repetir). A ordem das colunas fica: colunas BUS-BRA
+    # primeiro, depois colunas exclusivas do Breast.
+    all_cols = list(bus.columns) + [c for c in breast.columns if c not in bus.columns]
+    bus_union = bus.reindex(columns=all_cols)      # preenche NaN onde coluna nao existe no BUS
+    breast_union = breast.reindex(columns=all_cols) # preenche NaN onde coluna nao existe no Breast
+    combined = pd.concat([bus_union, breast_union], ignore_index=True)
+
+    # ===== LOG DE VERIFICACAO (prova rapida que a uniao funcionou) =====
+    cols_exclusivas_verificadas = ["width", "height", "age_years"]
+    presentes = [c for c in cols_exclusivas_verificadas if c in combined.columns]
+    n_por_coluna = {c: combined[c].notna().sum() for c in presentes}
+    print(
+        f"[INFO build_combined_from_individual] UNIAO de colunas OK. "
+        f"Colunas exclusivas preservadas: {presentes}. "
+        f"Valores nao-NaN por coluna exclusiva: {n_por_coluna}"
+    )
+
     # Persiste como conveniencia, para rodadas futuras nao precisarem remontar.
     DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
     combined.to_csv(DATA_PATH, index=False)

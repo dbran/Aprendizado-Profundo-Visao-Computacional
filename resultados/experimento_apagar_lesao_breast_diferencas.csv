@@ -1,0 +1,4 @@
+comparacao,diferenca_AUC,ic_inf,ic_sup,leitura
+original - sem_lesao,0.017375581815046986,-0.012566896586084727,0.04661361635723419,quanto se perde ao apagar a lesão
+original - controle,0.016439350566882543,0.0010544186403264157,0.03306597119215968,quanto se perde ao apagar outro lugar
+controle - sem_lesao,0.0009362312481644435,-0.03316923558865323,0.03292642983119168,apagar a lesão pesa mais que apagar outro lugar?

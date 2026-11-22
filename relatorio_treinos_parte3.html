@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relatório de Treinos — Questão 3 (BUS-BRA)</title>
+<style>
+body { margin: 0; padding: 24px 16px; background: #fff; }
+.relatorio {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 10pt;
+  text-align: justify;
+  line-height: 1.35;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.relatorio h1, .relatorio h2, .relatorio h3 {
+  font-family: "Times New Roman", Times, serif;
+  text-align: left;
+}
+.relatorio h1 { font-size: 13pt; }
+.relatorio h2 { font-size: 11.5pt; border-bottom: 1px solid #999; padding-bottom: 2px; }
+.relatorio h3 { font-size: 10.5pt; }
+.relatorio table { border-collapse: collapse; width: 100%; font-size: 9pt; margin: 8px 0; }
+.relatorio th, .relatorio td { border: 1px solid #666; padding: 3px 5px; text-align: center; }
+.relatorio th { background-color: #eee; }
+</style>
+</head>
+<body>
+<div class="relatorio">
+<h1>Relatório de Treinos — Questão 3 (BUS-BRA)</h1>
+<h2>1. Dados gerais dos treinos</h2>
+<h3>1.1 Base de dados</h3>
+<p>O banco de imagens de ultrassom mamário BUS-BRA foi utilizado integralmente, totalizando <strong>1.875 imagens</strong> provenientes de <strong>1.064 pacientes</strong>. A distribuição de classes é desbalanceada: <strong>1.268 imagens benignas (67,6%)</strong> e <strong>607 imagens malignas (32,4%)</strong>, razão aproximada de 2:1 em favor da classe benigna. Um classificador trivial que sempre prevê "benigno" atingiria, portanto, 67,6% de acurácia — valor que serve de referência mínima para os modelos.</p>
+<p>Em 811 pacientes (76%), o exame contém <strong>duas vistas ortogonais da mesma lesão</strong> (arquivos com sufixos <code>-l</code> e <code>-r</code>, que indicam o lado esquerdo e direito da tela do ultrassom, e não mamas diferentes); as 253 pacientes restantes possuem uma única vista (sufixo <code>-s</code>). As duas vistas de uma mesma paciente compartilham lesão, histologia e rótulo, o que implica <strong>forte dependência estatística</strong> entre amostras — fato relevante para a interpretação dos testes estatísticos (Seção 1.4).</p>
+<p>A validação cruzada utilizou os <strong>5 folds oficiais</strong> definidos no arquivo <code>5-fold-cv.csv</code>, separados <strong>por paciente</strong> (e não por imagem), evitando que vistas da mesma lesão apareçam em treino e teste simultaneamente. Em cada rodada, um fold é usado como teste, o fold seguinte como validação e os três restantes como treino. O conjunto de validação foi usado para acompanhar as curvas de perda e acurácia durante o treino, mas <strong>não</strong> para selecionar a época do modelo final (foi mantida a última época).</p>
+<h3>1.2 Configurações de treinamento</h3>
+<table>
+<thead><tr><th>Modelo</th><th>Entrada</th><th>Arquitetura</th><th>Estratégia</th><th>Épocas</th><th>Balanceamento</th></tr></thead>
+<tbody>
+<tr><td>3.a</td><td>Imagem completa</td><td>CNN do zero</td><td>Treino integral</td><td>10</td><td>Não</td></tr>
+<tr><td>3.b</td><td>Máscara binária</td><td>CNN do zero</td><td>Treino integral</td><td>10</td><td>Não</td></tr>
+<tr><td>3.c</td><td>Imagem completa</td><td>ResNet50</td><td>Base congelada (ImageNet)</td><td>10</td><td>Não</td></tr>
+<tr><td>3.d</td><td>Imagem completa</td><td>DenseNet121</td><td>Base congelada (ImageNet)</td><td>10</td><td>Não</td></tr>
+<tr><td>3.e</td><td>ROI (imagem × máscara)</td><td>ResNet50</td><td>Fine-tuning (30 camadas, lr = 1e-5)</td><td>20</td><td>class_weight</td></tr>
+<tr><td>3.f</td><td>ROI recortada (bbox), 3 canais</td><td>ResNet50</td><td>Fine-tuning (30 camadas, lr = 1e-5)</td><td>20</td><td>class_weight</td></tr>
+<tr><td>3.g</td><td>ROI recortada (bbox), 3 canais + BI-RADS</td><td>ResNet50 + ramo BI-RADS</td><td>Fine-tuning (30 camadas, lr = 1e-5)</td><td>20</td><td>class_weight</td></tr>
+</tbody></table>
+<p>Os modelos 3.f e 3.g cobrem os itens opcionais do enunciado: o 3.f é <strong>multimodal</strong> (imagem + máscara) e o 3.g incorpora uma <strong>variável clínica adicional</strong> (BI-RADS). Ambos usam recorte por <em>bounding box</em> em 224×224 com 3 canais de entrada, seguindo o protocolo de Gómez-Flores et al. (2024); o 3.g acrescenta o BI-RADS (one-hot, 4 categorias) por <strong>fusão tardia</strong>, com um ramo denso próprio concatenado ao ramo da imagem.</p>
+<p>Todos os modelos recebem imagens em escala de cinza, com saída sigmoide e função de perda de entropia cruzada binária; os modelos 3.a–3.e usam 256×256, e os opcionais 3.f/3.g usam 224×224 com 3 canais (ROI, ROI × máscara e máscara). Nos modelos de Transfer Learning (3.c–3.g), aplicou-se data augmentation leve (espelhamento horizontal, rotação 0,1 e zoom 0,1), e a entrada foi reescalada para [0, 255] e normalizada com o <code>preprocess_input</code> específico de cada rede, garantindo compatibilidade com os pesos do ImageNet. A classificação usa limiar fixo de 0,5 em todos os modelos.</p>
+<h3>1.3 Resultados consolidados (média ± desvio padrão, 5 folds)</h3>
+<table>
+<thead><tr><th>Modelo</th><th>Acurácia</th><th>Sensibilidade</th><th>Especificidade</th><th>Precisão</th><th>F1</th><th>AUC</th></tr></thead>
+<tbody>
+<tr><td>3.a (imagens)</td><td>0,7356 ± 0,0299</td><td>0,5866 ± 0,1399</td><td>0,8068 ± 0,0945</td><td>0,6128 ± 0,0818</td><td>0,5834 ± 0,0605</td><td>0,7813 ± 0,0318</td></tr>
+<tr><td>3.b (máscaras)</td><td>0,7599 ± 0,0228</td><td>0,6035 ± 0,0674</td><td>0,8350 ± 0,0657</td><td>0,6471 ± 0,0659</td><td>0,6191 ± 0,0105</td><td>0,7932 ± 0,0122</td></tr>
+<tr><td>3.c (ResNet50 congelada)</td><td>0,7215 ± 0,0349</td><td>0,4323 ± 0,1474</td><td>0,8611 ± 0,1135</td><td>0,6394 ± 0,1042</td><td>0,4912 ± 0,0699</td><td>0,7614 ± 0,0324</td></tr>
+<tr><td>3.d (DenseNet121 congelada)</td><td>0,6981 ± 0,0071</td><td>0,2069 ± 0,0881</td><td>0,9339 ± 0,0444</td><td>0,6346 ± 0,1028</td><td>0,2975 ± 0,0927</td><td>0,7059 ± 0,0448</td></tr>
+<tr><td>3.e (ResNet50 FT+ROI+CW)</td><td>0,8591 ± 0,0415</td><td>0,7963 ± 0,0811</td><td>0,8897 ± 0,0595</td><td>0,7839 ± 0,0913</td><td>0,7857 ± 0,0584</td><td>0,9074 ± 0,0445</td></tr>
+<tr><td><strong>3.f (multimodal, bbox 3 canais)</strong></td><td>0,8711 ± 0,0327</td><td>0,7737 ± 0,0936</td><td><strong>0,9181 ± 0,0336</strong></td><td><strong>0,8222 ± 0,0621</strong></td><td>0,7939 ± 0,0557</td><td><strong>0,9286 ± 0,0298</strong></td></tr>
+<tr><td><strong>3.g (multimodal + BI-RADS)</strong></td><td><strong>0,8742 ± 0,0416</strong></td><td><strong>0,7970 ± 0,0669</strong></td><td>0,9114 ± 0,0521</td><td>0,8183 ± 0,0864</td><td><strong>0,8048 ± 0,0587</strong></td><td>0,9270 ± 0,0292</td></tr>
+<tr><td><em>BI-RADS sozinho (limiar > 3)</em></td><td>0,8264 ± 0,0235</td><td>0,9320 ± 0,0410</td><td>0,7758 ± 0,0241</td><td>0,6659 ± 0,0284</td><td>0,7766 ± 0,0298</td><td>0,8892 ± 0,0264</td></tr>
+</tbody></table>
+<p><em>Em negrito, o melhor valor de cada coluna. A melhor especificidade é a do <strong>3.d (0,934)</strong>, que é justamente o pior modelo em AUC: esse valor alto é um artefato de ele quase nunca prever "maligno" (sensibilidade de apenas 0,21), e não um mérito. Os modelos 3.f e 3.g atingem a maior AUC, mas a diferença em relação ao 3.e não é estatisticamente significativa (Seção 1.4).</em></p>
+<p><em>As métricas foram calculadas separadamente em cada fold de teste; a tabela apresenta a média e o desvio padrão desses cinco valores.</em></p>
+<p><em>A linha "BI-RADS sozinho" não é um modelo treinado: é a regra determinística "BI-RADS > 3 ⇒ maligno", avaliada com a mesma divisão 5-fold dos demais (as métricas já são a média ± desvio padrão dos cinco folds). Serve como baseline clínico e é discutida na Seção 2.4.</em></p>
+<p>Três padrões se destacam. Primeiro, os modelos sem balanceamento de classes (3.a a 3.d) apresentam <strong>sensibilidade bem inferior à especificidade</strong>, padrão típico de um classificador que, com limiar 0,5, tende a favorecer a classe majoritária (benigna); o caso extremo é o 3.d, com sensibilidade de apenas 0,21. Segundo, o modelo 3.b, que recebe <strong>somente a máscara</strong> (sem nenhuma informação de textura), atinge AUC de 0,79 — indicando que o <strong>formato e o contorno da lesão</strong> carregam boa parte da informação diagnóstica. Terceiro, os modelos opcionais <strong>3.f e 3.g</strong> apresentam a maior AUC do conjunto (0,929 e 0,927), numericamente acima do 3.e (0,907), com sensibilidade e especificidade equilibradas (efeito do balanceamento de classes); como se vê na Seção 1.4, porém, essa vantagem <strong>não é estatisticamente significativa</strong>.</p>
+<h3>1.4 Teste estatístico de McNemar</h3>
+<p>Aplicou-se o teste de McNemar (com correção de continuidade) às previsões sobre as mesmas 1.875 imagens de teste, concatenadas ao longo dos 5 folds. Foram testadas 9 comparações, escolhidas para responder a três perguntas: (i) o modelo 3.e supera os demais? (ii) o Transfer Learning com base congelada supera a CNN treinada do zero? e (iii) os modelos opcionais (3.f, multimodal com recorte por <em>bounding box</em>, e 3.g, que acrescenta o BI-RADS) superam o 3.e? Os p-valores foram ajustados pela correção de Bonferroni (p × 9, limitado a 1) e comparados com α = 0,05.</p>
+<table>
+<thead><tr><th>Comparação</th><th>p (bruto)</th><th>p (Bonferroni)</th><th>Interpretação</th></tr></thead>
+<tbody>
+<tr><td>3.e vs 3.b</td><td>< 0,001</td><td>< 0,001</td><td>3.e significativamente melhor</td></tr>
+<tr><td>3.e vs 3.a</td><td>< 0,001</td><td>< 0,001</td><td>3.e significativamente melhor</td></tr>
+<tr><td>3.e vs 3.c</td><td>< 0,001</td><td>< 0,001</td><td>3.e significativamente melhor</td></tr>
+<tr><td>3.e vs 3.d</td><td>< 0,001</td><td>< 0,001</td><td>3.e significativamente melhor</td></tr>
+<tr><td>3.g vs 3.e</td><td>0,054</td><td>0,485</td><td>Sem diferença significativa</td></tr>
+<tr><td>3.f vs 3.e</td><td>0,134</td><td>1,000</td><td>Sem diferença significativa</td></tr>
+<tr><td>3.a vs 3.c</td><td>0,259</td><td>1,000</td><td>Sem diferença significativa</td></tr>
+<tr><td>3.a vs 3.d</td><td>0,003</td><td>0,030</td><td>3.a significativamente melhor</td></tr>
+<tr><td>3.g vs 3.f</td><td>0,576</td><td>1,000</td><td>Sem diferença significativa</td></tr>
+</tbody></table>
+<p><em>Ressalvas: (1) como 76% das pacientes contribuem com duas vistas da mesma lesão, as amostras não são independentes (tamanho efetivo mais próximo de 1.064 do que de 1.875), o que torna os p-valores otimistas; (2) o McNemar compara apenas acertos e erros com limiar 0,5 e, portanto, não capta diferenças de sensibilidade entre modelos com acurácia semelhante nem diferenças de AUC; (3) as comparações 3.a vs 3.b, 3.b vs 3.c/3.d e 3.c vs 3.d não foram testadas, de modo que nenhuma conclusão estatística é feita sobre esses pares; (4) o teste indica apenas <strong>se</strong> existe diferença no padrão de acertos/erros, não a sua direção — a direção indicada na última coluna ("X melhor") foi atribuída a partir da acurácia global de cada modelo.</em></p>
+<hr>
+<h2>2. Comparação com o modelo de Gómez-Flores et al. (2024)</h2>
+<p>O trabalho original do BUS-BRA utilizou ResNet18 e ResNet50 com Transfer Learning (ImageNet), recorte por bounding box da máscara verdadeira, entrada de 3 canais (imagem em cinza, imagem × máscara e a própria máscara), ponderação de classes na entropia cruzada e seleção do modelo pela menor perda de validação.</p>
+<h3>2.1 Comparação direta (ResNet50)</h3>
+<table>
+<thead><tr><th>Métrica</th><th>Gómez ResNet18</th><th>Gómez ResNet50</th><th>Nosso 3.e</th><th>Nosso 3.f</th><th>Nosso 3.g</th></tr></thead>
+<tbody>
+<tr><td>Acurácia</td><td>0,865 ± 0,020</td><td>0,859 ± 0,016</td><td>0,859 ± 0,042</td><td>0,871 ± 0,033</td><td>0,874 ± 0,042</td></tr>
+<tr><td>Sensibilidade</td><td>0,859 ± 0,075</td><td>0,808 ± 0,077</td><td>0,796 ± 0,081</td><td>0,774 ± 0,094</td><td>0,797 ± 0,067</td></tr>
+<tr><td>Especificidade</td><td>0,868 ± 0,014</td><td>0,883 ± 0,043</td><td>0,890 ± 0,060</td><td>0,918 ± 0,034</td><td>0,911 ± 0,052</td></tr>
+<tr><td>AUC</td><td>0,931 ± 0,025</td><td>0,920 ± 0,021</td><td>0,907 ± 0,045</td><td>0,929 ± 0,030</td><td>0,927 ± 0,029</td></tr>
+</tbody></table>
+<p><strong>Conclusão:</strong> o modelo <strong>3.f reproduz a entrada do protocolo do artigo</strong> (recorte por <em>bounding box</em>, 3 canais e 224×224) e alcança <strong>AUC de 0,929 ± 0,030</strong>. Como o 3.f também é uma ResNet50, a comparação mais justa é com o <strong>ResNet50 do artigo (0,920 ± 0,021)</strong>, que ele supera em 0,009; o ResNet18 (0,931 ± 0,025) fica apenas como referência secundária, por ser uma arquitetura diferente. O 3.g obtém 0,927 ± 0,029, e o 3.e (mascaramento pixel a pixel em 1 canal) fica 0,013 abaixo do ResNet50 — diferença inferior aos desvios padrão. Em todos os casos os resultados são <strong>compatíveis com o baseline publicado</strong> — o que não demonstra equivalência formal, apenas que não há evidência de diferença —, e restam diferenças de treinamento (otimizador, épocas e seleção do modelo), além da entrada (Seção 2.2). O desvio padrão entre folds é maior nos nossos modelos, sobretudo na acurácia (0,042 no 3.e contra 0,016 do artigo, ≈ 2,6×) e no AUC (0,045 contra 0,021, ≈ 2,1×); no 3.f, porém, o desvio do AUC cai para 0,030 (≈ 1,4×). O artigo não reporta F1 nem precisão, de modo que essas duas métricas não possuem termo de comparação.</p>
+<h3>2.2 Diferenças metodológicas relevantes</h3>
+<table>
+<thead><tr><th>Aspecto</th><th>Gómez-Flores (2024)</th><th>Nosso 3.e</th><th>Nosso 3.f / 3.g</th></tr></thead>
+<tbody>
+<tr><td>Entrada</td><td>3 canais (cinza + imagem×máscara + máscara)</td><td>1 canal (imagem × máscara)</td><td>3 canais (ROI em cinza + ROI×máscara + máscara)</td></tr>
+<tr><td>Recorte</td><td>Bounding box da máscara</td><td>Máscara pixel a pixel (fundo zerado)</td><td>Bounding box da máscara</td></tr>
+<tr><td>Tamanho da entrada</td><td>224×224</td><td>256×256</td><td>224×224</td></tr>
+<tr><td>Variável clínica</td><td>Não</td><td>Não</td><td>BI-RADS apenas no 3.g (fusão tardia)</td></tr>
+<tr><td>Otimizador</td><td>SGD (lr = 0,001, momentum 0,9)</td><td>Adam (lr = 1e-5 no fine-tuning)</td><td>Adam (lr = 1e-5 no fine-tuning)</td></tr>
+<tr><td>Épocas</td><td>100</td><td>20</td><td>20</td></tr>
+<tr><td>Seleção do modelo</td><td>Menor perda de validação</td><td>Última época</td><td>Última época</td></tr>
+<tr><td>Teste estatístico</td><td>McNemar par a par</td><td>McNemar + Bonferroni</td><td>McNemar + Bonferroni</td></tr>
+</tbody></table>
+<p><strong>Diferenças remanescentes do 3.f/3.g:</strong> embora o 3.f reproduza a entrada do artigo (recorte por <em>bounding box</em>, 3 canais, 224×224), ainda divergem em otimizador (Adam contra SGD), número de épocas (20 contra 100) e seleção do modelo (última época contra menor perda de validação); o 3.g, além disso, acrescenta o BI-RADS, que não faz parte do protocolo original.</p>
+<p><strong>Limitação comum:</strong> tanto o 3.e quanto o artigo utilizam a máscara de segmentação verdadeira <strong>no momento do teste</strong>, o que pressupõe que a segmentação já esteja disponível. Trata-se de uma limitação que também atinge os modelos 3.f e 3.g, já que ambos utilizam o recorte derivado da máscara verdadeira. O mesmo vale para o modelo 3.b, que classifica exclusivamente a partir da máscara. Na prática clínica, essa segmentação precisaria ser produzida por um modelo dedicado (o artigo também treina um DeepLabV3+ para essa finalidade), e erros de segmentação tenderiam a reduzir o desempenho aqui reportado.</p>
+<h3>2.3 Discussão</h3>
+<p><strong>Transfer Learning com base congelada.</strong> O modelo 3.d foi significativamente inferior à CNN treinada do zero (3.a) e ficou apenas 2,2 pontos percentuais acima do classificador trivial (69,8% contra 67,6%). Já o 3.c <strong>não diferiu significativamente</strong> do 3.a (p = 1,000 após Bonferroni), e seu AUC (0,761) é próximo ao do 3.a (0,781). Portanto, não se pode afirmar que a base congelada seja, em geral, inferior ao treino do zero; o que se observa é que ela <strong>não trouxe ganho</strong> neste domínio.</p>
+<p>Duas explicações, não mutuamente exclusivas, são plausíveis: (i) os atributos aprendidos no ImageNet (imagens naturais, coloridas) transferem-se mal para ultrassom (escala de cinza, textura speckle) quando nenhuma camada é ajustada; e (ii) os modelos congelados foram treinados sem balanceamento e avaliados com limiar 0,5, o que explica parte da sensibilidade muito baixa (0,43 no 3.c e 0,21 no 3.d). A diferença relativamente menor no AUC — métrica que independe do limiar — sugere que o fator (ii) tem peso relevante. Os experimentos realizados não permitem separar as duas causas.</p>
+<p><strong>Modelo 3.e.</strong> Em relação ao 3.c, o 3.e alterou <strong>quatro fatores ao mesmo tempo</strong>: fine-tuning das últimas 30 camadas, entrada restrita à ROI, ponderação de classes (class_weight) e número de épocas (20 contra 10). O AUC subiu de 0,761 para <strong>0,907</strong> e a sensibilidade de 0,43 para <strong>0,80</strong>, e o 3.e foi significativamente superior a todos os modelos <strong>3.a–3.d</strong>. Em relação aos modelos opcionais, porém, <strong>não houve diferença significativa</strong> (3.f e 3.g ficam no mesmo patamar, com AUC um pouco maior; Seção 1.4). Além disso, <strong>não é possível atribuir o ganho a um fator isolado</strong> sem um estudo de ablação (Seção 3.2). Cabe notar que a ROI depende da máscara verdadeira, de modo que parte do ganho pode decorrer de informação que não estaria disponível em um cenário real (Seção 2.2).</p>
+<p><strong>Modelos opcionais 3.f e 3.g.</strong> Adotando o recorte por <em>bounding box</em> e a entrada de 3 canais do artigo, o <strong>3.f</strong> alcançou a maior AUC do estudo (<strong>0,929 ± 0,030</strong>), e o <strong>3.g</strong>, ao acrescentar o BI-RADS por fusão tardia, obteve AUC equivalente (0,927 ± 0,029), mas com o melhor equilíbrio entre sensibilidade (0,797) e especificidade (0,911) e o maior F1 (0,805). Apesar da vantagem numérica sobre o 3.e (0,907), o teste de McNemar mostra que <strong>nenhuma dessas diferenças é estatisticamente significativa</strong> (3.g vs 3.e: p = 0,485 após Bonferroni; 3.f vs 3.e: p = 1,000). O achado é coerente com o esperado: a maior parte do ganho em relação aos modelos iniciais já havia sido capturada pelo 3.e, e as mudanças de recorte/canais trazem apenas ganhos marginais. Vale registrar que o 3.f, sendo também uma ResNet50, supera em 0,009 o ResNet50 do artigo (0,920), reproduzindo a entrada do protocolo original.</p>
+<h3>2.4 A variável clínica BI-RADS</h3>
+<p>Entre os itens opcionais do enunciado está o uso de <strong>variáveis clínicas adicionais</strong> (item d). O dataset BUS-BRA traz, para cada imagem, a categoria <strong>BI-RADS</strong> atribuída pelo radiologista. O modelo 3.g foi construído para explorá-la por <strong>fusão tardia</strong> (ramo de imagem + ramo BI-RADS), mas <strong>não superou</strong> o 3.f, que usa apenas a imagem (AUC 0,927 ± 0,029 contra 0,929 ± 0,030; diferença não significativa, Seção 1.4). Para entender <em>por que</em>, foram conduzidas duas análises complementares.</p>
+<p><strong>a) O BI-RADS isolado já é um bom discriminador.</strong> Usado apenas como escore (regra "BI-RADS > 3 ⇒ maligno"), sem nenhum treinamento, ele atinge AUC de <strong>0,889 ± 0,026</strong> — pouco abaixo do 3.e (0,907) e acima de todos os modelos 3.a–3.d. Ou seja, boa parte da informação diagnóstica está contida na própria avaliação do radiologista.</p>
+<p><strong>b) O BI-RADS é complementar à imagem, mas a rede não aproveitou isso.</strong> Para distinguir "o BI-RADS é redundante" de "a fusão dentro da rede falhou", foi feita uma análise de <em>stacking</em> fora do fold: as <strong>probabilidades do 3.f</strong> e o <strong>BI-RADS</strong> foram combinados por uma <strong>regressão logística</strong> treinada nos quatro folds de treino e avaliada no fold de teste. A tabela abaixo compara as AUCs.</p>
+<table>
+<thead><tr><th>Modelo</th><th>AUC (média ± dp, 5 folds)</th><th>AUC por fold</th></tr></thead>
+<tbody>
+<tr><td>BI-RADS sozinho</td><td>0,889 ± 0,026</td><td>0,909 / 0,922 / 0,858 / 0,885 / 0,871</td></tr>
+<tr><td>3.g (fusão dentro da rede)</td><td>0,927 ± 0,029</td><td>0,964 / 0,943 / 0,910 / 0,889 / 0,929</td></tr>
+<tr><td>3.f (só imagem)</td><td>0,929 ± 0,030</td><td>0,965 / 0,946 / 0,919 / 0,886 / 0,927</td></tr>
+<tr><td><strong>3.f + BI-RADS (regressão logística)</strong></td><td><strong>0,946 ± 0,026</strong></td><td>0,977 / 0,968 / 0,924 / 0,922 / 0,937</td></tr>
+</tbody></table>
+<p>A combinação simples (3.f + BI-RADS) <strong>supera o 3.f nos cinco folds</strong>, elevando a AUC de 0,929 para 0,946. Isso tem duas consequências:</p>
+<ul><li><strong>A leitura de "redundância pura" cai.</strong> Se o BI-RADS fosse apenas uma releitura da mesma informação já presente na imagem, combiná-lo não traria ganho sistemático. Como traz, o BI-RADS <strong>complementa</strong> a imagem. A correlação de Spearman entre a probabilidade do 3.f e o BI-RADS é de <strong>0,69</strong> — alta, mas longe de 1, o que é coerente com informação parcialmente distinta.</li><li><strong>O que falhou foi a fusão dentro da rede (3.g).</strong> O 3.g concatena um ramo denso do BI-RADS (<code>Dense(16)</code>) a um ramo de imagem (<code>Dense(128)</code>), e <strong>todas as camadas novas treinam com lr = 1e-5</strong> — valor adequado ao fine-tuning de pesos pré-treinados, mas baixo demais para camadas iniciadas do zero. Em apenas 20 épocas, o ramo de imagem (que parte de pesos úteis do ImageNet) tende a dominar o treino, deixando o ramo clínico subajustado. Uma regressão logística, que não sofre desse desequilíbrio, extrai o ganho que a rede não extraiu.</li></ul>
+<p><strong>Questão clínica.</strong> O BI-RADS é a opinião do radiologista codificada em uma escala; usá-lo como entrada significa que o 3.g é um sistema de <strong>segunda opinião</strong> (combina a impressão humana com a imagem), e não um sistema de diagnóstico independente. É uma limitação análoga à do uso da máscara verdadeira (Seção 2.2): em ambos os casos, o modelo consome informação produzida por um especialista no momento do teste.</p>
+<p><strong>Ressalvas desta análise.</strong> (1) A regressão logística foi treinada com previsões de teste de <em>outros</em> folds, provenientes de modelos distintos; é um procedimento padrão de <em>stacking</em>, mas constitui uma <strong>análise complementar</strong>, e não um novo modelo treinado pelo protocolo. (2) <strong>Nenhum teste de significância</strong> foi aplicado a essa comparação; o ideal seria um teste de DeLong ou um <em>bootstrap</em> por paciente.</p>
+<p><strong>Sugestões:</strong> treinar o 3.g com learning rate maior nas camadas novas (ou com um <em>warm-up</em> do ramo do BI-RADS antes de congelar o ramo de imagem), de modo que a fusão dentro da rede explore o ganho que o <em>stacking</em> demonstrou ser possível.</p>
+<hr>
+<h2>3. Possíveis melhorias de treino</h2>
+<h3>3.1 Redução do desvio padrão</h3>
+<p>O desvio padrão da acurácia e do AUC é cerca de <strong>duas a três vezes maior que o reportado no artigo no caso do 3.e</strong> (acurácia ≈ 2,6× e AUC ≈ 2,1×); no <strong>3.f</strong> a razão cai para ≈ 1,4× no AUC e ≈ 2× na acurácia. Possíveis causas, ainda não verificadas experimentalmente:</p>
+<ul><li><strong>Menor número de épocas</strong> (20 contra 100);</li><li><strong>Otimizador diferente</strong> (Adam contra SGD com momentum);</li><li><strong>Ausência de seleção do melhor modelo</strong> (usamos a última época; o artigo usa a menor perda de validação), o que torna o resultado sensível a oscilações das últimas épocas;</li><li><strong>Menos dados de treino por fold.</strong> O nosso esquema reserva <strong>um fold inteiro (20%)</strong> para validação, de modo que cada modelo treina com apenas 3/5 (<strong>60%</strong>) das imagens. O artigo mantém os 4 folds restantes como <em>pool</em> de treino e aplica um <em>hold-out</em> <strong>80/20 dentro desse pool</strong> (≈ 64% treino e ≈ 16% validação do total), treinando portanto com ~4 p.p. mais dados. Menos dados de treino também elevam a variância entre folds.</li></ul>
+<h3>3.2 Estudo de ablação (prioridade)</h3>
+<p>Para isolar a contribuição de cada componente, propõe-se treinar variações que alterem <strong>um fator por vez</strong>, todas com <strong>20 épocas</strong>, para que o número de épocas deixe de ser um fator de confusão. Os modelos opcionais 3.f e 3.g <strong>não</strong> servem para esse fim: eles alteram simultaneamente recorte, número de canais e estratégia de entrada, além de acrescentarem o BI-RADS (no caso do 3.g), de modo que seus ganhos não podem ser atribuídos a um fator isolado. Por isso a ablação é apresentada com nomes próprios (Ab1–Ab3), distintos dos modelos já treinados:</p>
+<table>
+<thead><tr><th>Ablação</th><th>ROI</th><th>Fine-tuning</th><th>class_weight</th><th>Comparar com</th><th>Efeito isolado</th></tr></thead>
+<tbody>
+<tr><td>3.c′ (3.c com 20 épocas)</td><td>Não</td><td>Não</td><td>Não</td><td>3.c</td><td>Número de épocas</td></tr>
+<tr><td>Ab1</td><td>Sim</td><td>Não</td><td>Não</td><td>3.c′</td><td>ROI</td></tr>
+<tr><td>Ab2</td><td>Sim</td><td>Sim</td><td>Não</td><td>Ab1 / 3.e</td><td>Fine-tuning / class_weight</td></tr>
+<tr><td>Ab3</td><td>Não</td><td>Sim</td><td>Sim</td><td>3.e</td><td>ROI (com fine-tuning)</td></tr>
+</tbody></table>
+<h3>3.3 Melhorias de otimização</h3>
+<ul><li><strong>Agendador de learning rate</strong> (ex.: ReduceLROnPlateau) e <strong>early stopping</strong> pela perda de validação;</li><li><strong>Seleção do modelo pela menor perda de validação</strong> (ex.: ModelCheckpoint), em vez da última época;</li><li><strong>Aumento do número de épocas</strong>, com paciência para convergência;</li><li><strong>Ajuste do limiar de decisão</strong> no conjunto de validação (em vez de fixo em 0,5), otimizando o compromisso entre sensibilidade e especificidade — particularmente relevante em triagem oncológica, em que um falso negativo é mais custoso que um falso positivo. Caso concreto: o 3.f tem sensibilidade <strong>0,774</strong>, <em>inferior</em> à do 3.e (0,796), apesar de AUC <strong>maior</strong> (0,929 contra 0,907). Como o AUC mede a qualidade do <em>ranking</em> independentemente do limiar, isso indica que o 3.f não está sendo usado no seu melhor ponto de corte — um limiar ajustado na validação poderia elevar a sensibilidade sem sacrificar muito a especificidade;</li><li><strong>Aplicar class_weight também aos modelos 3.a–3.d</strong>, para uma comparação justa com o 3.e.</li></ul>
+<h3>3.4 Melhorias de entrada e arquitetura</h3>
+<ul><li><strong>Padronizar a entrada de todos os modelos</strong> com o recorte por <em>bounding box</em> em 224×224 e os 3 canais (protocolo do artigo), hoje usados apenas no 3.f/3.g — isto é, estender esse pré-processamento à linhagem 3.a–3.d, que ainda usa 256×256 com fundo zerado;</li><li>Avaliação de <strong>EfficientNet, DenseNet com fine-tuning e ViT</strong>, uma vez que a DenseNet congelada foi a pior e não se pode concluir sobre seu potencial com fine-tuning;</li><li><strong>Ensemble</strong> das previsões dos melhores modelos;</li><li>Para um cenário realista, substituir a máscara verdadeira por uma <strong>máscara predita</strong> por um modelo de segmentação.</li></ul>
+<h3>3.5 Validação estatística</h3>
+<ul><li>Completar as <strong>comparações par a par não testadas</strong> (3.a vs 3.b, 3.b vs 3.c/3.d e 3.c vs 3.d), ajustando a correção de Bonferroni ao novo número de comparações;</li><li>Tratar a <strong>dependência entre vistas da mesma lesão</strong>: agregar as previsões por paciente (ex.: média das probabilidades das duas vistas) antes do McNemar, ou estimar a variabilidade por <strong>bootstrap por paciente</strong>;</li><li>Comparar AUCs com o <strong>teste de DeLong</strong>, que considera a curva ROC inteira e não apenas o limiar 0,5;</li><li>Reportar <strong>intervalos de confiança de 95%</strong> das métricas, além da média ± desvio padrão.</li></ul>
+</div>
+</body>
+</html>

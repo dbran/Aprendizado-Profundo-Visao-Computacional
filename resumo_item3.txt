@@ -1,0 +1,62 @@
+Resumo do Item 3 - Treino dos modelos
+
+Pra essa etapa eu treinei dois modelos diferentes usando só o banco BUS-BRA, como o enunciado pedia. 
+Um modelo usa a imagem de ultrassom completa como entrada (chamei de modelo 3a) e o outro usa só a máscara da lesão, ou seja,
+só o contorno da lesão já recortado (modelo 3b).
+Os dois modelos têm a mesma arquitetura de rede neural: três blocos de camadas convolucionais (Conv2D) com pooling no meio, 
+seguidos de uma camada densa e uma saída com um neurônio (porque é um problema binário, benigno ou maligno). Treinei cada um por 10 épocas.
+
+Uma coisa que percebi no meio do caminho: no começo eu estava dividindo os dados em 5 grupos (folds) de forma aleatória,
+ mas depois vi que o próprio banco teste BUS-BRA já vem com uma divisão oficial, feita por paciente, não por imagem. 
+ Isso importa porque tem paciente com duas imagens (lado esquerdo e direito do mesmo tumor), 
+ e se uma dessas imagens cai no treino e a outra na validação, o modelo meio que "cola", 
+ porque já viu uma imagem bem parecida. Corrigi isso usando a divisão oficial do banco.
+
+Resultado final (média dos 5 folds da validação cruzada):
+
+Modelo 3a (imagens completas):
+- Acurácia: 74,1%
+- Sensibilidade: 55,2%
+- Especificidade: 83,1%
+- Precisão: 61,0%
+- F1: 58,0%
+- AUC: 0,771
+
+Modelo 3b (máscaras):
+- Acurácia: 80,0%
+- Sensibilidade: 60,3%
+- Especificidade: 89,4%
+- Precisão: 73,2%
+- F1: 66,1%
+- AUC: 0,822
+
+O modelo com as máscaras (3b) foi melhor em todas as métricas. 
+Acho que isso faz sentido porque, quando eu analisei as variáveis no item 1c, 
+já tinha visto que a forma e a margem da lesão tinham relação forte com malignidade - e a máscara é basicamente isso, 
+o contorno da lesão isolado, sem o resto da imagem atrapalhando.
+
+Comparando com a literatura: o artigo original do banco BUS-BRA usou redes já pré-treinadas (ResNet18 e ResNet50, 
+uma técnica chamada transfer learning) e conseguiu AUC de 0,93 e 0,92. O meu resultado ficou mais baixo (0,82 no melhor modelo),
+ mas acho que faz sentido, já que eu treinei uma rede bem mais simples, do zero, sem usar as técnicas mais avançadas que eles usaram.
+
+Limitações
+
+A primeira limitação que percebi foi que, nos dois modelos, a sensibilidade ficou bem mais baixa que a especificidade.
+ Ou seja, o modelo é melhor em acertar os casos benignos do que os malignos.
+  Acho que isso tem a ver com o desbalanceamento dos dados que eu já tinha visto no item 1d (tem mais casos benignos que malignos no banco). 
+  Isso é um problema sério nesse contexto, porque errar um caso maligno (dizer que é benigno quando não é) é o pior tipo de erro possível.
+
+A segunda foi que, olhando as curvas de aprendizado (loss e acurácia por época), percebi um padrão de overfitting em vários folds:
+ até certa época (mais ou menos a 6ª), treino e validação melhoram juntos, 
+ mas depois o treino continua melhorando enquanto a validação para ou até piora. 
+ Isso é mais forte ainda no modelo 3b, provavelmente porque a máscara é uma imagem bem mais simples (só contorno, sem textura), 
+ então o modelo decora ela mais rápido.
+
+Trabalho futuro
+
+Coisas que eu identifiquei que dariam pra melhorar, mas não cheguei a implementar por causa do tempo:
+- Treinar por menos épocas, ou usar uma técnica que para o treino automaticamente quando a validação para de melhorar (EarlyStopping)
+- Usar Dropout pra reduzir o overfitting
+- Aumentar os dados artificialmente (girando, espelhando as imagens)
+- Usar transfer learning, que é o que os artigos da área costumam usar e dá resultado melhor
+- Fazer os itens opcionais (3c, modelo combinando imagem e máscara; 3d, modelo com outras variáveis)

@@ -83,3 +83,17 @@ documentation/
 # (atualmente nenhuma excessao e necessaria - se quiser manter um CSV
 #  pequeno de exemplo como modelo, descomente:
 # !data/processed/README_exemplo.txt)
+
+# --------------------------------------------------------------------------
+# 6. PESOS DE MODELOS E MATRIZES DE IMAGENS (GBs; regerados pelos scripts)
+# --------------------------------------------------------------------------
+*.keras
+resultados/x_*.npy
+
+# --------------------------------------------------------------------------
+# 7. MATERIAL DE TERCEIROS E PESSOAL (nao publicar; copia no Drive)
+# --------------------------------------------------------------------------
+exemplos_professora/
+referencias/*.pdf
+*.ics
+backup_*.zip

@@ -1,0 +1,5 @@
+,AUC (média dos 5),IC 95% (bootstrap),AUC por fold (média ± DP),Sensibilidade,Especificidade,Decisões que mudaram
+original,0.668,0.594 a 0.734,0.663 ± 0.018,0.398,0.825,0.0%
+sem_lesao,0.650,0.577 a 0.715,0.639 ± 0.021,0.520,0.721,11.1%
+so_lesao,0.496,0.424 a 0.569,0.503 ± 0.025,0.102,0.864,29.0%
+controle,0.652,0.577 a 0.719,0.649 ± 0.018,0.306,0.838,4.4%
