@@ -1,0 +1,3 @@
+banco,regra,sens,sens_IC,VP,malignas,esp,esp_IC,VN,benignas
+BUS-BRA,BI-RADS >= 4 = positivo,0.9324546952224053,0.910–0.950,566,607,0.7760252365930599,0.752–0.798,984,1268
+Breast-Lesions-USG,BI-RADS >= 4 = positivo,1.0,0.962–1.000,98,98,0.43506493506493504,0.359–0.514,67,154
