@@ -23,7 +23,7 @@
 | # | Figura | Seção | Situação | Fonte |
 |---|---|---|---|---|
 | 1 | Fluxograma dos dados (folds por paciente, teste externo intocado) | 2.5 | ✚ | — |
-| 2 | **Exemplos de entrada** de cada modelo: imagem inteira (3a), máscara (3b), ROI 1 canal (3e), 3 canais (3f) | 2.4/2.6 | ✚ | `x_3a.npy`, `x_3f.npy` |
+| 2 | **Exemplos de entrada** de cada modelo: imagem inteira (3a), máscara (3b), ROI 1 canal (3e), 3 canais (3f) | 2.4/2.6 | ★ feita 06/12 | `fig2_entradas_modelos.png` |
 | 3 | Variância entre folds: AUC e sensibilidade, um ponto por fold | 3.1 | ★ | `fig3_variancia_folds.png` |
 | 4 | Curvas de aprendizado (loss e acurácia, treino × validação) do 3f; as dos outros modelos no apêndice | 3.1 | ★ refeita 06/12 | `fig4_curvas_3f.png` (outros modelos: `historico_*.png`, apêndice) |
 | 5 | ROC: validação cruzada × teste externo, **com o stacking e o ponto do especialista (BI-RADS)** | 3.2/3.3 | ✎ | painel central do resumo do 3f |

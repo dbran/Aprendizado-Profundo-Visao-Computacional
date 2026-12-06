@@ -157,3 +157,19 @@ treinada fora do fold? Se essa análise entrar no artigo, ela precisa de um par�
 6. **O código de treino do 3c, 3d e 3e não está no repositório.** Só os resultados estão (o 3e tem o
    log). A Tabela 2 usa as funções de `bus_bra_funcoes.py` e o log; se você treinou com outra versão
    (no Colab, por exemplo), confira.
+
+---
+
+## Figura 2 — legenda sugerida (feita em 06/12, `scripts/figura2_entradas.py`)
+
+**Figura 2.** Entrada de cada modelo para uma mesma lesão maligna do BUS-BRA (carcinoma ductal invasivo,
+BI-RADS 4). (A) 3a, 3c e 3d: imagem inteira, 256 × 256 (nos modelos 3c e 3d, o canal único é replicado em
+três dentro da rede). (B) 3b: só a máscara da lesão. (C) 3e: imagem multiplicada pela máscara. (D–F) 3f e
+3g: uma única entrada de 224 × 224 com três canais, formada pelo recorte da lesão com contraste ajustado
+(D), o recorte multiplicado pela máscara (E) e a máscara do recorte (F); o recorte é redimensionado
+preservando a proporção e completado por repetição circular, por isso partes da lesão se repetem nas
+bordas. O 3g recebe também a categoria BI-RADS em codificação one-hot.
+
+Arquivo: `resultados/graficos/fig2_entradas_modelos.png`. As imagens são os próprios arrays de entrada
+salvos no treino (`x_3a.npy`, `x_3b.npy`, `x_3f.npy`, `x_birads.npy`); a lesão é a mesma da Figura 9A.
+Citar na 2.4 ou na 2.6 ("Figura 2").
