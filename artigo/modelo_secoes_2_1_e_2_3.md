@@ -77,7 +77,7 @@ desempenho desses modelos depende de alguém já ter desenhado a lesão — situ
 exame na prática clínica.
 
 > **Por que assim:** o §3 parece óbvio, mas é o parágrafo que protege o artigo. Ele planta, como fato e
-> sem interpretação, as duas coisas que a Seção 3.5 vai mostrar: o 3f decide muito pela **forma da
+> sem interpretação, as duas coisas que as Seções 3.5 e 3.6 vão mostrar: o 3f decide muito pela **forma da
 > máscara** (Pista 3) e o BI-RADS sozinho já tem AUC 0,889. Quando o leitor chegar lá, a pergunta "mas a
 > máscara não é do médico?" já foi respondida.
 

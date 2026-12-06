@@ -54,7 +54,7 @@ sempre no mesmo *fold*. Conferimos que nenhuma paciente aparece em mais de um *f
 entre 365 e 385 imagens (212 a 214 pacientes).
 
 **[§2 — Papel de cada fold em cada rodada]**
-Em cada uma das cinco rodadas, um *fold* foi usado como teste interno, o *fold* seguinte como conjunto
+Em cada uma das cinco rodadas, um *fold* foi usado como teste, o *fold* seguinte como conjunto
 de ajuste (monitoramento da perda durante o treino) e os três restantes como treino, com 1.114 a 1.144
 imagens de treino por rodada. Assim, cada imagem do BUS-BRA foi avaliada exatamente uma vez como teste,
 por um modelo que nunca a viu. A semente aleatória foi fixada (`set_random_seed(20)`).
@@ -91,7 +91,7 @@ categoria BI-RADS (2, 3, 4 ou 5, em codificação *one-hot*) passa por uma camad
 0,5 e a saída (fusão tardia). No teste externo, as subcategorias 4a, 4b e 4c foram agrupadas em 4.
 
 **[§3 — Software e hardware]**
-Os modelos foram implementados em Python 3.11.15 com TensorFlow/Keras 2.21.0; as análises usaram
+Os modelos foram implementados em Python 3.11.15 com TensorFlow 2.21.0 (Keras 3.15.1); as análises usaram
 scikit-learn 1.9.1, NumPy 2.4.6, pandas 3.0.5, SciPy 1.17.1 e Pillow 12.3.0. O treino foi feito em um
 computador Apple M4 Pro.
 

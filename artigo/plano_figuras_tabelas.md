@@ -15,7 +15,7 @@
 | Item 7: teste no **Breast-Lesions-USG** | Tabela 4, Figuras 5 e 6 |
 | Anotação 1: **variância entre os folds** | Figura 3 |
 | Anotação 2: **Toshiba e falsos positivos** | Figura 8 (painel do aparelho) |
-| Anotação 3: ⚠ não encontrei registro | **perguntar à Denise** |
+| Anotação 3: **Pista 2 nos dados de teste** (apagar a lesão no 3a, repetido no Breast em 22/11) | Figura 8 (painel da Pista 2) |
 | Anotação 4: **erro por BI-RADS** | Figura 6 |
 
 ## Figuras, na ordem do artigo
@@ -24,8 +24,8 @@
 |---|---|---|---|---|
 | 1 | Fluxograma dos dados (folds por paciente, teste externo intocado) | 2.5 | ✚ | — |
 | 2 | **Exemplos de entrada** de cada modelo: imagem inteira (3a), máscara (3b), ROI 1 canal (3e), 3 canais (3f) | 2.4/2.6 | ✚ | `x_3a.npy`, `x_3f.npy` |
-| 3 | Variância entre folds: AUC e sensibilidade, um ponto por fold | 3.1 | ★ | `variancia_folds.png` |
-| 4 | Curvas de aprendizado (loss e acurácia, treino × validação) do 3f; as dos outros modelos no apêndice | 3.1 | ✎ separar do painel-resumo | `resumo_melhor_modelo_3f.png`, `historico_*.png` |
+| 3 | Variância entre folds: AUC e sensibilidade, um ponto por fold | 3.1 | ★ | `fig3_variancia_folds.png` |
+| 4 | Curvas de aprendizado (loss e acurácia, treino × validação) do 3f; as dos outros modelos no apêndice | 3.1 | ★ refeita 06/12 | `fig4_curvas_3f.png` (outros modelos: `historico_*.png`, apêndice) |
 | 5 | ROC: validação cruzada × teste externo, **com o stacking e o ponto do especialista (BI-RADS)** | 3.2/3.3 | ✎ | painel central do resumo do 3f |
 | 6 | **Análise de erros (decisão da Denise, 02/12): dispersão das probabilidades do 3f, BUS-BRA × Breast, com os pontos coloridos por BI-RADS**, ao lado do erro por BI-RADS em barras. A dispersão mostra *quais* casos erram e com que convicção; as barras quantificam | 3.4 | ✎ hoje só BUS-BRA, sem BI-RADS | `dispersao_probabilidades_3f.png`, `erro_por_birads.png` |
 | 7 | Painel de subgrupos: histologia, tamanho, aparelho | 3.4 ou apêndice | ★ | `item6_desempenho_por_grupo.png` |

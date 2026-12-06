@@ -17,7 +17,7 @@
 **[§1 — A queda]**
 No Breast-Lesions-USG, todos os modelos tiveram AUC menor que na validação cruzada (Tabela 4). O 3f
 passou de 0,922 para 0,867 (IC 95% 0,819 a 0,911), uma queda de 0,055, e o 3g, de 0,923 para 0,862
-(0,816 a 0,906); os dois não diferiram entre si no teste externo (diferença de +0,005; IC 95% −0,005 a
+(0,816 a 0,906); a diferença entre os dois no teste externo teve IC 95% que incluiu o zero (+0,005; −0,005 a
 +0,015). O 3a, que recebe a imagem inteira, teve a maior queda: de 0,772 para 0,668 (0,594 a 0,734). A
 categoria BI-RADS do especialista, usada como escore com as mesmas quatro categorias do BUS-BRA (2, 3, 4
 e 5), também caiu, de 0,889 para 0,813 (0,773 a 0,852).
@@ -31,25 +31,22 @@ externo (sensibilidade 0,398; 0,303 a 0,495), com especificidade de 0,825.
 
 ---
 
-## 3.3 Comparação com o especialista e combinação imagem + BI-RADS
+## 3.3 Comparação com a categoria BI-RADS e combinação com o 3f
 
 **[§1 — 3f × especialista]**
 No teste externo, o 3f superou o BI-RADS agrupado em 2/3/4/5 (diferença de AUC +0,054; IC 95% +0,003 a
 +0,105), mas ficou abaixo do BI-RADS com as subcategorias 4a, 4b e 4c, que alcançou AUC de 0,930 (0,897 a
-0,957; diferença −0,063; −0,106 a −0,019). Como decisão clínica, tratar BI-RADS ≥ 4 como positivo, que é
-o corte em que o laudo recomenda biópsia, deu sensibilidade de 0,932 (IC 95% 0,910 a 0,950) e
+0,957; diferença −0,063; −0,106 a −0,019). Ao considerar BI-RADS ≥ 4 como resultado positivo, que é o corte em que o laudo recomenda biópsia, obtiveram-se sensibilidade de 0,932 (IC 95% 0,910 a 0,950) e
 especificidade de 0,776 (0,752 a 0,798) no BUS-BRA, e sensibilidade de 1,000 (0,962 a 1,000) e
 especificidade de 0,435 (0,359 a 0,514) no teste externo (Figura 5, círculos). No teste externo, o 3f no
-limiar de 0,5 classificou como benignas 106 das 154 lesões benignas, contra 67 do corte BI-RADS ≥ 4, e
-deixou de identificar 14 das 98 lesões malignas.
+limiar de 0,5 classificou como benignas 106 das 154 lesões benignas, contra 67 do corte BI-RADS ≥ 4, e deixou de identificar 14 das 98 lesões malignas, contra nenhuma com esse corte.
 
 **[§2 — Stacking]**
 A combinação do 3f com o BI-RADS por regressão logística (*stacking*), que é uma análise exploratória
-(Seção 2.8), teve AUC de 0,941 (0,926 a 0,956) na validação cruzada, superior à do 3f em +0,019 (+0,012
+(Seção 2.7), teve AUC de 0,941 (0,926 a 0,956) na validação cruzada, superior à do 3f em +0,019 (+0,012
 a +0,028). Aplicada ao teste externo sem nenhum ajuste, alcançou 0,911 (0,872 a 0,945), superior à do 3f
-em +0,044 (+0,023 a +0,069) e sem diferença em relação ao BI-RADS com subcategorias (−0,018; −0,046 a
-+0,008). Entre todas as abordagens, foi a de menor queda entre os bancos (−0,030). No limiar de 0,5, a
-sensibilidade foi de 0,929 e a especificidade, de 0,649.
+em +0,044 (+0,023 a +0,069) e, em relação ao BI-RADS com subcategorias, com IC 95% da diferença que incluiu o zero (−0,018;
+−0,046 a +0,008). Entre as abordagens com AUC disponível nos dois bancos, foi a de menor queda (−0,030).
 
 ---
 
@@ -57,9 +54,9 @@ sensibilidade foi de 0,929 e a especificidade, de 0,649.
 
 | Modelo | AUC BUS-BRA (agrupada) | AUC teste externo (IC 95%) | Diferença | Sensibilidade* (IC 95%) | Especificidade* (IC 95%) |
 |---|---|---|---|---|---|
-| 3a — imagem inteira | 0,772 | 0,668 (0,594–0,734) | −0,105 | 0,398 (0,303–0,495) | 0,825 (0,761–0,884) |
+| 3a — imagem inteira | 0,772 | 0,668 (0,594–0,734) | −0,104 | 0,398 (0,303–0,495) | 0,825 (0,761–0,884) |
 | 3f — ROI em 3 canais | 0,922 | 0,867 (0,819–0,911) | −0,055 | 0,857 (0,785–0,924) | 0,688 (0,615–0,760) |
-| 3g — 3f + BI-RADS na rede | 0,923 | 0,862 (0,816–0,906) | −0,060 | 0,847 (0,767–0,914) | 0,701 (0,628–0,772) |
+| 3g — 3f + BI-RADS na rede | 0,923 | 0,862 (0,816–0,906) | −0,061 | 0,847 (0,767–0,914) | 0,701 (0,628–0,772) |
 | BI-RADS, categorias 2/3/4/5 | 0,889 | 0,813 (0,773–0,852) | −0,076 | — | — |
 | BI-RADS com 4a/4b/4c | — | 0,930 (0,897–0,957) | — | — | — |
 | BI-RADS ≥ 4 (decisão de biópsia)† | — | — | — | 1,000 (0,962–1,000) | 0,435 (0,359–0,514) |
