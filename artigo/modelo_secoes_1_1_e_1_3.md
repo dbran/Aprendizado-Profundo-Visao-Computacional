@@ -37,29 +37,32 @@ esse papel, não basta que o modelo acerte no banco em que foi treinado: é prec
 desempenho em outro serviço e se acerta pelos mesmos motivos que justificariam a confiança do
 especialista.
 
+> 08/12: o §4 (atalhos) foi retirado da 1.1 — a 1.2, §4, já apresenta o conceito com Geirhos, Zech e DeGrave.
+
 ---
 
 ## 1.3 Objetivos e hipóteses
 
-**[§1 — Objetivo geral]**
-O objetivo deste trabalho é avaliar modelos de aprendizado profundo para classificar lesões mamárias
-em benignas ou malignas na ultrassonografia, treinados no BUS-BRA e testados em um banco externo, o
-Breast-Lesions-USG, indo além do desempenho para verificar como os erros se relacionam com a avaliação do
-especialista e se os modelos se apoiam na lesão.
+**[§1 — Pergunta e objetivo geral]**
+Este trabalho pergunta se modelos de aprendizado profundo treinados no BUS-BRA para classificar lesões
+mamárias em benignas ou malignas na ultrassonografia mantêm o desempenho em um banco externo, o
+Breast-Lesions-USG, como suas previsões se comparam e se combinam com a categoria BI-RADS do especialista
+e em que parte da imagem se apoiam. O objetivo geral é avaliar esses modelos indo além do desempenho:
+verificar como seus erros se relacionam com a avaliação do especialista e se eles se apoiam na lesão.
 
 **[§2 — Objetivos específicos e hipóteses]**
 Os objetivos específicos, na ordem em que aparecem nos Resultados, foram:
 
 1. **Desempenho e generalização.** Comparar modelos com entradas diferentes (imagem inteira, só a máscara,
-   imagem com a lesão isolada pela máscara e recorte da lesão) na validação cruzada do BUS-BRA e testar os principais (3a, 3f e 3g), sem nenhum ajuste, no banco externo
-   (Seções 3.1 e 3.2). *Hipóteses:* o modelo com o recorte da lesão alcançaria AUC compatível com a das
+   imagem com a lesão isolada pela máscara e recorte da lesão) na validação cruzada do BUS-BRA e testar
+   três deles (3a, 3f e 3g), sem nenhum ajuste, no banco externo (Seções 3.1 e 3.2). *Hipóteses:* o modelo com o recorte da lesão alcançaria AUC compatível com a das
    linhas de base publicadas para o BUS-BRA (cerca de 0,92), e todos os modelos perderiam desempenho no
    banco externo, mais o de imagem inteira que o de recorte.
 2. **Comparação com o especialista.** Comparar os modelos com a categoria BI-RADS do especialista, avaliar
    a combinação das duas fontes e medir o erro em cada categoria BI-RADS (Seções 3.3 e 3.4).
    *Hipótese:* os erros dos modelos se concentrariam nas categorias de maior incerteza do especialista,
    sobretudo no BI-RADS 4.
-3. **O motivo do acerto.** Verificar, com intervenções controladas na imagem, se os modelos se apoiam na
+3. **O motivo do acerto.** Verificar, com mapas Grad-CAM e intervenções controladas na imagem, se os modelos se apoiam na
    lesão ou em atalhos, como o fundo da imagem e o aparelho, e quanto o modelo com recorte depende da
    máscara desenhada pelo especialista (Seções 3.5 e 3.6). *Hipótese:* o modelo de imagem inteira usaria
    informação fora da lesão, enquanto o de recorte se apoiaria na forma da lesão.

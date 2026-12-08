@@ -61,12 +61,8 @@ fold diferem. Há também uma diferença de desenho que favorece a nossa estimat
 conservadora: Wang tratou cada imagem do BUS-BRA como uma paciente diferente, enquanto aqui as duas vistas
 da mesma paciente ficaram sempre no mesmo fold.
 
-**[§3 — No próprio banco externo]**
-Bianconi et al. (2025) relataram acurácia de 87,5% no Breast-Lesions-USG, mas treinando e testando no
-próprio banco, com validação cruzada em três folds. O 3f teve acurácia de 75,4% nesse banco **sem ter
-visto nenhuma imagem dele**. Os dois números respondem a perguntas diferentes (desempenho dentro do banco
-× transferência para um banco novo) e não devem ser comparados diretamente; juntos, indicam quanto se
-perde ao levar um modelo para outro serviço sem ajuste.
+**[§3 — No próprio banco externo]** *(08/12: retirado. O resumo de Bianconi et al. (2025), conferido na
+Europe PMC, dá 80,2% a 87,5% para três bancos juntos; não há valor confirmado só do Breast-Lesions-USG.)*
 
 ### Tabela 5 — Comparação com trabalhos que usaram os mesmos bancos
 
@@ -77,10 +73,8 @@ perde ao levar um modelo para outro serviço sem ajuste.
 | Wang (2026) | BUS-BRA → Breast-Lesions-USG | ROI, CNN | AUC ≈ 0,79* | 3f: 0,867 (0,819–0,911) |
 | Wang (2026) | BUS-BRA → Breast-Lesions-USG | Imagem inteira, CNN | AUC ≈ 0,72* | 3a: 0,668 (0,594–0,734) |
 | Wang (2026) | BUS-BRA → Breast-Lesions-USG | ROI, ViT | AUC ≈ 0,85* | — |
-| Bianconi et al. (2025) | Breast-Lesions-USG → ele mesmo (3 folds) | Atributos de textura + CNN, *ensemble* | Acurácia 87,5%† | 3f, sem treino no banco: 75,4% |
 
-\* Valores lidos no mapa de calor da Figura 4 de Wang (2026); média de cinco sementes. † Treino e teste no
-mesmo banco; não é comparável a um teste externo. Nossos valores: média ± DP dos folds (BUS-BRA) e AUC com
+\* Valores lidos no mapa de calor da Figura 4 de Wang (2026); média de cinco sementes. Nossos valores: média ± DP dos folds (BUS-BRA) e AUC com
 IC 95% por *bootstrap* (teste externo), como nas Tabelas 3 e 4.
 
 ---
@@ -146,8 +140,7 @@ já delimitada pelo especialista.
   texto só traz as **médias entre todos os pares de bancos** (CNN ROI 0,735 e imagem inteira 0,672,
   Tabela 3 e p. 11). Nesse caso, troque as linhas de Wang da Tabela 5 por essas médias e diga "média entre
   12 pares de bancos".
-- **Bianconi 87,5%:** ainda falta confirmar no PDF (o `TODO.md` registra dúvida com 80,2%). Se não der
-  tempo, tire a linha da Tabela 5 e o §3 da 4.2.
+- **Bianconi: retirado do artigo em 08/12** (sem texto completo; ver 1.2).
 - **Acurácia do 3f no externo (75,4%)** é número novo: 84 VP + 106 VN = 190 de 252, da Tabela 4
   (sensibilidade 0,857 de 98; especificidade 0,688 de 154). Se usar, ponha também na Tabela 4.
 - **"O 3a foi o que mais caiu (−0,105)"** vem da Tabela 4. Confira se a 3.2 cita o mesmo valor (lá está

@@ -30,15 +30,13 @@ possível treinar em um banco e testar em outro, o que um único banco não perm
 A maior parte dos trabalhos usa redes convolucionais pré-treinadas na ImageNet, às vezes combinadas em
 *ensembles* ou com dados clínicos. Wen et al. (2025) compararam quatro arquiteturas com a imagem inteira e
 obtiveram a maior AUC com a DenseNet121 (0,93). Koshy et al. (2026) combinaram três redes com um
-classificador de *boosting* e relataram AUC de 0,962 no BUS-UCLM. No próprio Breast-Lesions-USG, Bianconi et
-al. (2025) combinaram atributos de textura calculados à mão com redes convolucionais e relataram acurácia
-de 87,5% com validação cruzada em três folds. Em comum, esses resultados foram obtidos com treino e teste
+classificador de *boosting* e relataram AUC de 0,962 no BUS-UCLM. Em comum, esses resultados foram obtidos com treino e teste
 no **mesmo banco**, e não mostram em que parte da imagem o modelo se apoia para decidir.
 
 **[§3 — Teste em outro banco]**
 Quando o modelo é testado em um banco diferente do de treino, o desempenho cai. Wang (2026) avaliou redes
 convolucionais e *vision transformers* em quatro bancos públicos, entre eles o BUS-BRA e o
-Breast-Lesions-USG, e a AUC média caiu de 0,801 no teste interno para 0,719 entre bancos. O recorte da
+Breast-Lesions-USG, e a AUC média caiu de 0,801 dentro do mesmo banco para 0,719 entre bancos. O recorte da
 lesão (ROI) reduziu a queda: do BUS-BRA para o Breast-Lesions-USG, a rede convolucional teve AUC de cerca de
 0,79 com o ROI e de 0,72 com a imagem inteira. O estudo, porém, tratou cada imagem do BUS-BRA como uma paciente
 diferente, usou o Grad-CAM apenas de forma qualitativa e deixou a comparação com a avaliação BI-RADS do
@@ -69,7 +67,6 @@ a comparação direta com a categoria BI-RADS do especialista (Seção 1.3).
 |---|---|---|---|---|---|
 | Gómez-Flores et al. (2024) | BUS-BRA | ROI em 3 canais | Não | Não | Banco de treino; protocolo do 3f; linha de base |
 | Pawłowska et al. (2024) | Breast-Lesions-USG | — (só descreve o banco) | — | — | Banco do teste externo |
-| Bianconi et al. (2025) | Breast-Lesions-USG + 2 outros | Atributos de textura + CNN | Não | Não | Único resultado de classificação no nosso banco externo |
 | Wen et al. (2025) | BUSI + coorte própria | Imagem inteira | Não | Grad-CAM | Imagem inteira com transferência de aprendizado |
 | Koshy et al. (2026) | BUSI, BUS-UCLM, UDIAT | Imagem inteira, *ensemble* | Não | Grad-CAM, SHAP | Desempenho alto dentro do banco |
 | Wang (2026) | BUSI, BUS-UCLM, BUS-BRA, Breast-Lesions-USG | Imagem inteira × ROI | **Sim** | Grad-CAM qualitativo | Mais próximo do nosso: mesma dupla de bancos |
@@ -102,7 +99,7 @@ a comparação direta com a categoria BI-RADS do especialista (Seção 1.3).
   - DeGrave A. J.; Janizek J. D.; Lee S.-I. *Nature Machine Intelligence*, 2021 — atalhos na COVID-19.
   - Selvaraju R. R. et al. *ICCV*, 2017 — Grad-CAM.
   - Geirhos R. et al. *Nature Machine Intelligence*, 2020 — já está no esqueleto, mas não na tabela.
-- **Bianconi (87,5%)**: o `TODO.md` registra dúvida entre 80,2% e 87,5% para o Breast-Lesions-USG.
+- **Bianconi et al. (2025): retirado em 08/12** (só o resumo estava acessível; não confirma o valor no Breast-Lesions-USG nem o desenho de treino/teste).
   Confirme no PDF antes de deixar o número; se não der, tire o número e mantenha só a frase.
 - **Koshy (AUC 0,962) e Wen (0,93)** vêm da sua tabela, não do PDF. Se não der tempo de abrir, mantenha
   só o nome e a ideia, sem o número.

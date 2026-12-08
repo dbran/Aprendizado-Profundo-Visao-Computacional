@@ -52,8 +52,8 @@ Os sete modelos foram desenvolvidos em sequência, e cada versão foi desenhada 
 resultados da anterior nos mesmos folds de teste. A escolha do 3f como modelo principal usou, portanto, os
 próprios dados de avaliação, e sua AUC na validação cruzada pode estar levemente otimista. O teste externo
 não sofre desse problema, porque nenhuma decisão passou por ele. A análise de *stacking* foi proposta depois do resultado do 3g, sem validação cruzada aninhada, e é
-exploratória, embora seu ganho se mantenha no teste externo. Um conjunto de
-teste interno reservado desde o início, ou uma validação cruzada aninhada, evitaria a questão.
+exploratória, embora seu ganho se mantenha no teste externo. Um
+conjunto de teste reservado desde o início, ou uma validação cruzada aninhada, evitaria a questão.
 
 **[§3 — Treinamento]**
 Os modelos foram treinados por um número fixo de épocas, sem parada antecipada, e o modelo final foi o da
@@ -90,18 +90,20 @@ banco externo.
 ## 5 Conclusão
 
 Modelos de aprendizado profundo treinados no BUS-BRA perderam desempenho em um banco externo, mas o
-modelo que recebe a lesão recortada com a sua máscara (3f) manteve AUC de 0,867 no Breast-Lesions-USG,
-acima da categoria BI-RADS agrupada, e sua combinação com o BI-RADS chegou a 0,911. Os erros se
-concentraram nas lesões em que o especialista também tem dúvida. As intervenções na imagem mostraram que
-o bom desempenho pode ter motivos diferentes: o modelo de imagem inteira não dependia especificamente da
-lesão e carregava um sinal do aparelho, enquanto o modelo com recorte decidia pela forma e pela margem da
-lesão, um critério clínico que, no entanto, vem do contorno desenhado pelo especialista.
+modelo que recebe o recorte da lesão com a sua máscara (3f) manteve AUC de 0,867 no Breast-Lesions-USG,
+acima da categoria BI-RADS agrupada em 2/3/4/5 (0,813) e abaixo do BI-RADS com as subcategorias 4a, 4b e 4c
+(0,930). A combinação do 3f com o BI-RADS chegou a 0,911 e teve a menor queda entre os bancos. Nos dois bancos,
+os erros se concentraram nas categorias em que o especialista também tem dúvida. As intervenções na imagem mostraram
+que um bom desempenho pode ter motivos diferentes: o modelo de imagem inteira não dependia especificamente
+da lesão e carregava um sinal do aparelho, enquanto o modelo com recorte, no BUS-BRA, se apoiava sobretudo
+na forma da lesão, um critério clínico que, no entanto, vem da máscara desenhada pelo especialista.
 
 Avaliar um modelo de ultrassonografia mamária exige, portanto, mais do que uma AUC alta: exige teste em
 outro banco, comparação com o especialista e verificação, com intervenções controladas, de que o modelo
 usa a lesão. Como próximos passos, propomos substituir a máscara manual por uma segmentação automática e
-medir o efeito, escolher e recalibrar o limiar para alta sensibilidade em cada serviço, reservar um teste
-interno desde o início e avaliar o modelo em mais bancos e aparelhos.
+medir o efeito, escolher e recalibrar o limiar para alta sensibilidade em cada serviço, separar desde o
+início um conjunto de teste que não participe do desenvolvimento e avaliar o modelo em mais bancos e
+aparelhos.
 
 ---
 
